@@ -83,10 +83,18 @@ function videoSnippet(video) {
   const fullscreen = byId('video-fullscreen').checked;
   const permissions = fullscreen ? ' allowfullscreen="allowfullscreen" allow="autoplay; fullscreen"' : ' allow="autoplay"';
   const viewer = video?.viewer || 'https://YOUR_PANOPTO_HOST/Panopto/Pages/Viewer.aspx?id=YOUR_VIDEO_ID';
+  const compact = byId('video-compact-width').checked;
+  const containerStyle = compact
+    ? 'width: clamp(50%, 480px, 100%); margin-bottom: 16px;'
+    : 'width: 100%; max-width: 960px; margin-bottom: 16px;';
+  const frameStyle = compact
+    ? 'position: absolute; top: 0px; left: 0px; width: 100%; height: 100%; border: 1px solid #464646;'
+    : 'display: block; width: 100%; height: 620px; border: 1px solid #464646;';
   return `<h2>${title}</h2>
-<div style="width: 100%; max-width: 960px; margin-bottom: 16px;">
-  <iframe style="display: block; width: 100%; height: 620px; border: 1px solid #464646;" src="${escapeHTML(embed.href)}" title="${title} — Panopto video player" loading="lazy"${permissions} aria-label="${title} — Panopto video player"></iframe>
-</div>
+<div style="${containerStyle}">
+${compact ? '  <div style="position: relative; height: 0; padding-bottom: 120.833333%;">\n' : ''}
+  <iframe style="${frameStyle}" src="${escapeHTML(embed.href)}" title="${title} — Panopto video player" loading="lazy"${permissions} aria-label="${title} — Panopto video player"></iframe>
+${compact ? '  </div>\n' : ''}</div>
 <p><a href="${escapeHTML(viewer)}">Open ${title} in Panopto</a> to use the full video viewer.</p>`;
 }
 

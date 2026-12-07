@@ -5,7 +5,7 @@
 ## The toolkit
 
 - **Flexbox profile cards:** introduce a teaching team with a photo, description and contact email. Wide and narrow previews show how the layout wraps on smaller screens.
-- **Panopto viewer:** embed a recording with a full-viewer link. Advanced options control captions, contents and interactivity, fullscreen, title, branding and autoplay.
+- **Panopto viewer:** embed a recording with a full-viewer link. The checked “Use responsive width” option sets width to clamp(50%, 480px, 100%): full width up to 480px, 480px through the middle range, and half width from 960px. An inner positioned wrapper uses 120.833333% bottom padding to scale the height with player width, retaining the proportions of the supplied video-and-chapters layout. Untick it for full width with a 620px height. Reset restores responsive width. Advanced options control captions, contents and interactivity, fullscreen, title, branding and autoplay. Check the saved layout on smaller screens.
 - **Callout boxes:** highlight preparation and reminders with editable numbered items, an optional heading and adjustable spacing and colours. The fictional preparation reminder contains no email address.
 - **Accordions:** build a main section with none, one or several sub-accordions. Edit headings and paragraphs, add or remove sections, and change padding and text/background colours.
 
